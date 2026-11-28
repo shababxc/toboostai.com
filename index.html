@@ -18,7 +18,7 @@
     <meta name="twitter:description" content="Boost your social media & complete bounties! Earn Star PTS and win $GRAM tokens." />
     <meta name="twitter:image" content="https://i.postimg.cc/05HmbvhS/82996.png" />
 <!-- ⚡ Preload 3D Star Icon (হোম পেজেই ইনস্ট্যান্ট ক্যাশ লোড) -->
-    <link rel="preload" as="image" href="https://i.postimg.cc/wTTNz0NK/85796-removebg-preview-(2).png" />
+    <link rel="prefetch" as="image" href="https://i.postimg.cc/wTTNz0NK/85796-removebg-preview-(2).png" />
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -486,7 +486,7 @@
 
       const TopVerifiedBanner = () => (
         <header className="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-[0_1px_8px_rgba(56,189,248,0.06)] px-3.5 py-1.5 shrink-0 transition-all">
-          <div className="max-w-md mx-auto flex items-center justify-center gap-2.5 pointer-events-auto">
+          <div className="max-w-md mx-auto flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-xs">
                 <Icons.Send className="w-3.5 h-3.5 -translate-x-[0.5px] translate-y-[0.5px]" />
@@ -702,11 +702,11 @@
 
         return (
           /* 🌟 inset-x-0 এবং flex justify-center দিয়ে পুরো ডককে স্ক্রিনের সেন্টারে লক করা */
-          <div className="fixed bottom-3.5 inset-x-0 z-40 flex items-center justify-center pointer-events-none px-2 select-none">
-            <div className="flex items-center justify-center gap-2.5 pointer-events-auto w-auto">
+         <div className="fixed bottom-3.5 inset-x-0 z-40 flex items-center justify-center pointer-events-none px-2 select-none">
+            <div className="flex items-center justify-center gap-3 pointer-events-auto w-auto">
               
-              {/* 🌟 ১. ফ্রস্টেড গ্লাস ক্যাপসুল ডক + উজ্জ্বল গ্লোয়িং সাদা বর্ডার */}
-              <nav className="h-[54px] bg-white/80 backdrop-blur-xl rounded-full border-[1.5px] border-white shadow-[0_10px_28px_rgba(15,23,42,0.12),0_0_18px_rgba(255,255,255,0.95),inset_0_1.5px_2px_rgba(255,255,255,1)] px-1.5 flex items-center gap-1 shrink-0">
+              {/* 🌟 ১. এক্সাম্পল স্ক্রিনশটের হুবহু ৫৪px উচ্চতার ফ্রস্টেড গ্লাস ক্যাপসুল ডক */}
+              <nav className="h-[54px] bg-white/80 backdrop-blur-xl rounded-full border-[1.5px] border-white shadow-[0_10px_28px_rgba(15,23,42,0.12),0_0_18px_rgba(255,255,255,0.95),inset_0_1.5px_2px_rgba(255,255,255,1)] px-1.5 flex items-center gap-1.5 shrink-0">
                 {tabs.map((tab) => {
                   const IconComponent = tab.icon;
                   const isActive = activeTab === tab.id;
@@ -721,14 +721,14 @@
                       }}
                       className={`flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-95 touch-manipulation shrink-0 ${
                         isActive
-                          ? 'bg-gradient-to-b from-[#2489f0] to-[#1262c2] text-white px-4 py-2 rounded-full gap-1.5 shadow-[0_4px_12px_rgba(18,98,194,0.32),inset_0_1px_1.5px_rgba(255,255,255,0.45)]'
-                          : 'px-3 py-2 text-slate-700 hover:text-slate-900 rounded-full'
+                          ? 'bg-gradient-to-b from-[#2489f0] to-[#1262c2] text-white px-5 py-2.5 rounded-full gap-2 shadow-[0_4px_12px_rgba(18,98,194,0.32),inset_0_1px_1.5px_rgba(255,255,255,0.45)]'
+                          : 'px-3.5 py-2.5 text-slate-700 hover:text-slate-900 rounded-full'
                       }`}
                     >
-                      <IconComponent className={`w-[20px] h-[20px] shrink-0 ${isActive ? 'stroke-[2.4]' : 'stroke-[1.9]'}`} />
+                      <IconComponent className={`w-[21px] h-[21px] shrink-0 ${isActive ? 'stroke-[2.4]' : 'stroke-[1.9]'}`} />
                       
                       {isActive && (
-                        <span className="font-sans font-extrabold text-[12.5px] tracking-tight leading-none">
+                        <span className="font-sans font-extrabold text-[13px] tracking-tight leading-none">
                           {tab.label}
                         </span>
                       )}
@@ -737,15 +737,15 @@
                 })}
               </nav>
 
-              {/* 🌟 ক্যাপসুল ডকের সাথে হুবহু মিলানো ফ্রস্টেড গ্লাস রিং + উজ্জ্বল সাদা বর্ডার যুক্ত ৪৮px সিঙ্গেল বাটন */}
+              {/* 🌟 ২. ক্যাপসুলের সমান ৫৪×৫৪px সাইজ, পাতলা ফ্রস্টেড রিম ও বড় নীল বলের সিঙ্গেল বাটন */}
               <button
                 type="button"
                 onClick={handleFloatingInvite}
-                className="group w-[54px] h-[54px] rounded-full bg-white/80 backdrop-blur-xl border-[1.5px] border-white shadow-[0_10px_28px_rgba(15,23,42,0.12),0_0_18px_rgba(255,255,255,0.95),inset_0_1.5px_2px_rgba(255,255,255,1)] p-[0.5px] flex items-center justify-center shrink-0 cursor-pointer touch-manipulation select-none"
+                className="group w-[54px] h-[54px] rounded-full bg-white/80 backdrop-blur-xl border-[1.5px] border-white shadow-[0_10px_28px_rgba(15,23,42,0.12),0_0_18px_rgba(255,255,255,0.95),inset_0_1.5px_2px_rgba(255,255,255,1)] p-[2px] flex items-center justify-center shrink-0 cursor-pointer touch-manipulation select-none"
                 title="Quick Invite Fren"
               >
                 <span className="w-full h-full rounded-full bg-gradient-to-b from-[#2489f0] to-[#1262c2] group-hover:brightness-105 group-active:scale-[0.88] text-white shadow-[0_4px_12px_rgba(18,98,194,0.32),inset_0_1px_1.5px_rgba(255,255,255,0.45)] flex items-center justify-center transition-all duration-150 pointer-events-none">
-                  <Icons.UserPlus className="w-[21px] h-[21px] stroke-[2.3]" />
+                  <Icons.UserPlus className="w-[22px] h-[22px] stroke-[2.3]" />
                 </span>
               </button>
 
