@@ -114,9 +114,17 @@
         from { opacity: 0; transform: translateY(4px); }
         to { opacity: 1; transform: translateY(0); }
       }
+            .animate-in { animation-duration: 0.25s; animation-fill-mode: both; animation-timing-function: ease-out; }
+            .fade-in { animation-name: fadeIn; }
+            .zoom-in-95 { animation-name: zoomIn95; }
+            @keyframes zoomIn95 {
+              from { opacity: 0; transform: scale(0.95); }
+              to { opacity: 1; transform: scale(1); }
+            }
       /* 🌟 পুরো অ্যাপের সাদা কালারকে ক্রিস্টাল হোয়াইট করার গ্লোবাল রুলস */
       .bg-white {
         background-color: #ffffff !important;
+        
         box-shadow: 0 4px 20px rgba(56, 189, 248, 0.08) !important;
       }
 
@@ -128,6 +136,7 @@
       /* পেছনের ডাল ব্যাকগ্রাউন্ডকে ভাইব্রেন্ট স্কাই-সায়ান লুক দেওয়া */
       body, #root, .bg-\[\#dcf0fb\] {
         background: linear-gradient(180deg, #38bdf8 0%, #a5f3fc 22%, #e0f2fe 55%, #f0f9ff 100%) !important;
+        
         background-attachment: fixed !important;
       }
     </style>
@@ -488,7 +497,7 @@
         <header className="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-[0_1px_8px_rgba(56,189,248,0.06)] px-3.5 py-1.5 shrink-0 transition-all">
           <div className="max-w-md mx-auto flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-xs">
+              <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-sm">
                 <Icons.Send className="w-3.5 h-3.5 -translate-x-[0.5px] translate-y-[0.5px]" />
               </div>
               <div className="flex items-center gap-1.5">
@@ -503,7 +512,7 @@
 
             <button
               onClick={() => openSafeLink('https://t.me/ToBOOST_Ai')}
-              className="flex items-center gap-1.5 px-3 py-1 text-[12px] font-bold text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 active:scale-95 transition-all rounded-full shadow-xs shadow-sky-500/25 border border-sky-400/30 cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1 text-[12px] font-bold text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 active:scale-95 transition-all rounded-full shadow-sm shadow-sky-500/25 border border-sky-400/30 cursor-pointer"
             >
               <Icons.Send className="w-3 h-3 -translate-x-[0.5px] translate-y-[0.5px]" />
               <span>Community</span>
@@ -562,24 +571,24 @@
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   onClick={onOpenLevelModal}
-                  className="flex items-center gap-1 px-2.5 py-1 bg-gradient-to-r from-sky-50 to-blue-100/80 border border-sky-200/90 text-sky-800 rounded-full text-[12px] font-bold shadow-xs active:scale-95 transition-all cursor-pointer"
+                  className="flex items-center gap-1 px-2.5 py-1 bg-gradient-to-r from-sky-50 to-blue-100/80 border border-sky-200/90 text-sky-800 rounded-full text-[12px] font-bold shadow-sm active:scale-95 transition-all cursor-pointer"
                 >
                   <Icons.Sparkles className="w-3.5 h-3.5 text-sky-600" />
                   <span className="tabular-nums">LV.{userLevel}</span>
                 </button>
 
-                <button onClick={onOpenHelpModal} className="w-7 h-7 rounded-full bg-white/90 border border-slate-200/80 text-slate-600 hover:text-sky-600 flex items-center justify-center transition-all shadow-xs active:scale-95 cursor-pointer">
+                <button onClick={onOpenHelpModal} className="w-7 h-7 rounded-full bg-white/90 border border-slate-200/80 text-slate-600 hover:text-sky-600 flex items-center justify-center transition-all shadow-sm active:scale-95 cursor-pointer">
                   <Icons.HelpCircle className="w-4 h-4" />
                 </button>
 
-                <button onClick={onOpenSettingsModal} className="w-7 h-7 rounded-full bg-white/90 border border-slate-200/80 text-slate-600 hover:text-sky-600 flex items-center justify-center transition-all shadow-xs active:scale-95 cursor-pointer">
+                <button onClick={onOpenSettingsModal} className="w-7 h-7 rounded-full bg-white/90 border border-slate-200/80 text-slate-600 hover:text-sky-600 flex items-center justify-center transition-all shadow-sm active:scale-95 cursor-pointer">
                   <Icons.Settings className="w-4 h-4" />
                 </button>
 
                 <div className="relative">
                   <button
                     onClick={() => setLangMenuOpen(!langMenuOpen)}
-                    className="h-7 px-2 rounded-full bg-white/90 border border-slate-200/80 text-slate-700 hover:text-sky-600 flex items-center gap-1 text-[11px] font-bold transition-all shadow-xs active:scale-95 cursor-pointer"
+                    className="h-7 px-2 rounded-full bg-white/90 border border-slate-200/80 text-slate-700 hover:text-sky-600 flex items-center gap-1 text-[11px] font-bold transition-all shadow-sm active:scale-95 cursor-pointer"
                   >
                     <Icons.Globe className="w-3 h-3 text-slate-500" />
                     <span>{currentLanguage}</span>
@@ -657,7 +666,7 @@
                 </div>
 
                 <div className="shrink-0 text-right">
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-black border border-sky-200/80 shadow-2xs">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-black border border-sky-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
                     ≈ {displayGram} $GRAM
                   </span>
                 </div>
@@ -804,10 +813,10 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
               {/* Card 1: Watch Ad (লক করা, ভেতরে ডেবে যাবে না) */}
               <div onClick={onWatchAdClick} role="button" className="group relative flex flex-col justify-between p-2.5 rounded-[16px] bg-white border border-sky-100 shadow-[0_2px_8px_rgba(56,189,248,0.06)] transition-all cursor-pointer overflow-hidden min-h-[82px]">
                 <div className="flex items-center justify-between gap-1.5">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-400 to-blue-500 flex items-center justify-center text-white shadow-xs shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-400 to-blue-500 flex items-center justify-center text-white shadow-sm shrink-0">
                     <Icons.PlayCircle className="w-4 h-4 stroke-white" />
                   </div>
-                  <div className="inline-flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full bg-gradient-to-r from-sky-50 to-blue-50/90 border border-sky-200/90 text-sky-800 text-[12px] font-black tracking-tight shadow-2xs tabular-nums shrink-0">
+                  <div className="inline-flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full bg-gradient-to-r from-sky-50 to-blue-50/90 border border-sky-200/90 text-sky-800 text-[12px] font-black tracking-tight shadow-[0_1px_2px_rgba(0,0,0,0.05)] tabular-nums shrink-0">
                     <Coin3DIcon size={20} idPrefix="ad-reward" />
                     <span>+{adReward} PX</span>
                   </div>
@@ -826,10 +835,10 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
               {/* Card 2: Daily Check-in (লক করা, ভেতরে ডেবে যাবে না) */}
               <div onClick={onCheckInClick} role="button" className="group relative flex flex-col justify-between p-2.5 rounded-[16px] bg-white border border-sky-100 shadow-[0_2px_8px_rgba(56,189,248,0.06)] transition-all cursor-pointer overflow-hidden min-h-[82px]">
                 <div className="flex items-center justify-between gap-1.5">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-xs shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-sm shrink-0">
                     <Icons.CalendarCheck className="w-4 h-4" />
                   </div>
-                  <div className="inline-flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full bg-gradient-to-r from-sky-50 to-blue-50/90 border border-sky-200/90 text-sky-800 text-[12px] font-black tracking-tight shadow-2xs tabular-nums shrink-0">
+                  <div className="inline-flex items-center gap-1.5 pl-1 pr-2 py-0.5 rounded-full bg-gradient-to-r from-sky-50 to-blue-50/90 border border-sky-200/90 text-sky-800 text-[12px] font-black tracking-tight shadow-[0_1px_2px_rgba(0,0,0,0.05)] tabular-nums shrink-0">
                     <Coin3DIcon size={20} idPrefix="checkin-reward" />
                     <span>+{checkInReward} PX</span>
                   </div>
@@ -881,7 +890,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                   <div className="group relative flex flex-col justify-between pl-3 pr-2 pt-2.5 pb-2 rounded-[16px] bg-[radial-gradient(circle_at_28.5px_2.5px,rgba(255,255,255,0)_22px,#ffffff_28px)] border border-sky-100/70 shadow-[0_2px_8px_rgba(56,189,248,0.04)] transition-all overflow-visible min-h-[82px] select-none">
                     
                     {/* কোণায় ফিট করা ট্রান্সপারেন্ট র্যাংক ব্যাজ */}
-                    <div className="absolute -top-3.5 left-1 z-20 pointer-events-none drop-shadow-xs">
+                    <div className="absolute -top-3.5 left-1 z-20 pointer-events-none drop-shadow-sm">
                       <img src={getLevelBadge(calcLevel)} alt={`Level ${calcLevel}`} className="w-[53px] h-[53px] object-contain" />
                     </div>
 
@@ -921,7 +930,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                         <button 
                           type="button"
                           onClick={handleDirectInvite}
-                          className="w-full mt-1.5 py-1.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 active:scale-95 text-white rounded-full text-[12px] font-bold shadow-xs shadow-sky-500/20 transition-all cursor-pointer leading-tight text-center tracking-wide"
+                          className="w-full mt-1.5 py-1.5 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 active:scale-95 text-white rounded-full text-[12px] font-bold shadow-sm shadow-sky-500/20 transition-all cursor-pointer leading-tight text-center tracking-wide"
                         >
                           invite
                         </button>
@@ -954,7 +963,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                           <button 
                             type="button"
                             onClick={handleDirectInvite}
-                            className="-ml-3 z-10 px-3.5 py-1 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 active:scale-95 text-white rounded-full text-[11px] font-black shadow-xs transition-all cursor-pointer shrink-0"
+                            className="-ml-3 z-10 px-3.5 py-1 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 active:scale-95 text-white rounded-full text-[11px] font-black shadow-sm transition-all cursor-pointer shrink-0"
                           >
                             invite
                           </button>
@@ -969,7 +978,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
               {/* Card 4: Daily Tasks (লক করা, ভেতরে ডেবে যাবে না) */}
               <div onClick={onTasksClick} role="button" className="group relative flex flex-col justify-between p-2.5 rounded-[16px] bg-white border border-sky-100 shadow-[0_2px_8px_rgba(56,189,248,0.06)] transition-all cursor-pointer overflow-hidden min-h-[82px]">
                 <div className="flex items-center justify-between">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-xs shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-sm shrink-0">
                     <Icons.CheckCircle2 className="w-4 h-4" />
                   </div>
                   <span className="text-[10.5px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200/70 tabular-nums">
@@ -1010,17 +1019,17 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
 
         const renderIcon = (type) => {
           switch (type?.toLowerCase()) {
-            case 'telegram': return <Icons.Telegram className="w-6 h-6 shrink-0 drop-shadow-xs" />;
-            case 'twitter': return <Icons.Twitter className="w-6 h-6 shrink-0 drop-shadow-xs" />;
-            case 'youtube': return <Icons.Youtube className="w-6 h-6 shrink-0 drop-shadow-xs" />;
-            case 'facebook': return <Icons.Facebook className="w-6 h-6 shrink-0 drop-shadow-xs" />;
-            case 'instagram': return <Icons.Instagram className="w-6 h-6 shrink-0 drop-shadow-xs" />;
-            case 'bot': return <Icons.Bot className="w-6 h-6 shrink-0 drop-shadow-xs" />;
-            case 'tiktok': return <Icons.TikTok className="w-6 h-6 shrink-0 drop-shadow-xs" />;
+            case 'telegram': return <Icons.Telegram className="w-6 h-6 shrink-0 drop-shadow-sm" />;
+            case 'twitter': return <Icons.Twitter className="w-6 h-6 shrink-0 drop-shadow-sm" />;
+            case 'youtube': return <Icons.Youtube className="w-6 h-6 shrink-0 drop-shadow-sm" />;
+            case 'facebook': return <Icons.Facebook className="w-6 h-6 shrink-0 drop-shadow-sm" />;
+            case 'instagram': return <Icons.Instagram className="w-6 h-6 shrink-0 drop-shadow-sm" />;
+            case 'bot': return <Icons.Bot className="w-6 h-6 shrink-0 drop-shadow-sm" />;
+            case 'tiktok': return <Icons.TikTok className="w-6 h-6 shrink-0 drop-shadow-sm" />;
             case 'binance':
-            case 'binancesquare': return <Icons.BinanceSquare className="w-6 h-6 shrink-0 drop-shadow-xs" />;
+            case 'binancesquare': return <Icons.BinanceSquare className="w-6 h-6 shrink-0 drop-shadow-sm" />;
             case 'others':
-            default: return <Icons.Globe className="w-6 h-6 shrink-0 drop-shadow-xs" />;
+            default: return <Icons.Globe className="w-6 h-6 shrink-0 drop-shadow-sm" />;
           }
         };
 
@@ -1070,7 +1079,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1 text-[11.5px] font-semibold rounded-full whitespace-nowrap transition-all cursor-pointer ${
                     selectedCategory === cat
-                      ? 'bg-sky-500 text-white shadow-xs shadow-sky-500/30'
+                      ? 'bg-sky-500 text-white shadow-sm shadow-sky-500/30'
                       : 'bg-white/80 hover:bg-white text-slate-600 border border-sky-100'
                   }`}
                 >
@@ -1082,7 +1091,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
             {/* 🌟 space-y-1.5 দিয়ে ৪-৫টি টাস্ক একসাথে স্ক্রিনে ছিমছাম ফিট হবে */}
             <div className="space-y-1.5">
               {visibleTasks.length === 0 ? (
-                <div className="p-4 rounded-[16px] bg-white/90 border border-sky-100 text-center shadow-xs">
+                <div className="p-4 rounded-[16px] bg-white/90 border border-sky-100 text-center shadow-sm">
                   <span className="text-2xl mb-1 block">🎉</span>
                   <h4 className="font-display font-bold text-slate-800 text-[13px]">All Bounties Completed!</h4>
                   <p className="text-[11px] text-slate-500 mt-0.5">Check back later for newly published missions.</p>
@@ -1106,7 +1115,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                           </span>
 
                           {/* 🌟 ২২px কয়েন + ডানে ফাঁকা ছাড়া PX এর একদম গা ঘেঁষে বর্ডার (pl-0.5 pr-1.5) */}
-                          <div className="inline-flex items-center gap-1 pl-0.5 pr-1.5 py-0.5 rounded-full bg-gradient-to-r from-sky-50 to-blue-50/90 border border-sky-200/90 text-sky-800 text-[11px] font-black tracking-tight shadow-2xs tabular-nums leading-none">
+                          <div className="inline-flex items-center gap-1 pl-0.5 pr-1.5 py-0.5 rounded-full bg-gradient-to-r from-sky-50 to-blue-50/90 border border-sky-200/90 text-sky-800 text-[11px] font-black tracking-tight shadow-[0_1px_2px_rgba(0,0,0,0.05)] tabular-nums leading-none">
                             <Coin3DIcon size={18} idPrefix={`task-coin-${task.id}`} />
                             <span>+{task.reward || 200} PX</span>
                           </div>
@@ -1123,7 +1132,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                       ) : (
                         <button
                           onClick={() => onStartTask(task.id, task.actionUrl || task.url)}
-                          className="flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 text-white rounded-full text-[11px] font-bold transition-all shadow-xs active:scale-95 whitespace-nowrap cursor-pointer"
+                          className="flex items-center gap-1 px-3 py-1 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 text-white rounded-full text-[11px] font-bold transition-all shadow-sm active:scale-95 whitespace-nowrap cursor-pointer"
                         >
                           <span>{task.actionText || 'Start'}</span>
                           <Icons.ExternalLink className="w-3 h-3 opacity-80" />
@@ -1397,7 +1406,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Enter task name"
-                    className="w-full px-3.5 py-2.5 text-[13px] rounded-xl bg-white text-slate-800 placeholder:text-slate-400 font-medium focus:outline-none focus:ring-2 focus:ring-white/80 shadow-xs"
+                    className="w-full px-3.5 py-2.5 text-[13px] rounded-xl bg-white text-slate-800 placeholder:text-slate-400 font-medium focus:outline-none focus:ring-2 focus:ring-white/80 shadow-sm"
                     required
                   />
                 </div>
@@ -1412,7 +1421,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                     <select
   value={category}
   onChange={(e) => setCategory(e.target.value)}
-  className="w-full px-3 py-2 text-[12.5px] rounded-xl bg-white text-slate-800 font-bold focus:outline-none shadow-xs cursor-pointer"
+  className="w-full px-3 py-2 text-[12.5px] rounded-xl bg-white text-slate-800 font-bold focus:outline-none shadow-sm cursor-pointer"
 >
                       <option value="Social">Social</option>
                       <option value="Partners">Partners</option>
@@ -1428,7 +1437,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                     <select
                       value={iconType}
                       onChange={(e) => setIconType(e.target.value)}
-                      className="w-full px-3 py-2 text-[12.5px] rounded-xl bg-white text-slate-800 font-bold focus:outline-none shadow-xs cursor-pointer"
+                      className="w-full px-3 py-2 text-[12.5px] rounded-xl bg-white text-slate-800 font-bold focus:outline-none shadow-sm cursor-pointer"
                     >
                       <option value="telegram">Telegram</option>
                       <option value="twitter">X / Twitter</option>
@@ -1453,7 +1462,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                     value={actionUrl}
                     onChange={(e) => setActionUrl(e.target.value)}
                     placeholder="Please input task url"
-                    className="w-full px-3.5 py-2.5 text-[13px] rounded-xl bg-white text-slate-800 placeholder:text-slate-400 font-medium focus:outline-none focus:ring-2 focus:ring-white/80 shadow-xs"
+                    className="w-full px-3.5 py-2.5 text-[13px] rounded-xl bg-white text-slate-800 placeholder:text-slate-400 font-medium focus:outline-none focus:ring-2 focus:ring-white/80 shadow-sm"
                     required
                   />
                 </div>
@@ -1465,7 +1474,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                       <span>⠿</span>
                       <span>Impressions</span>
                     </span>
-                    <span className="font-display font-black text-white text-[15.5px] tracking-wider tabular-nums drop-shadow-xs">
+                    <span className="font-display font-black text-white text-[15.5px] tracking-wider tabular-nums drop-shadow-sm">
                       {impressions.toLocaleString()}
                     </span>
                   </div>
@@ -1544,7 +1553,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                     type="button"
                     onClick={() => handleExecutePayment('PTS')}
                     disabled={isSubmitting}
-                    className="w-full py-2.5 px-4 rounded-full bg-white/15 hover:bg-white/25 active:scale-98 text-white text-[13.5px] border border-white/40 shadow-xs flex items-center justify-center gap-1 transition-all cursor-pointer disabled:opacity-50"
+                    className="w-full py-2.5 px-4 rounded-full bg-white/15 hover:bg-white/25 active:scale-[0.98] text-white text-[13.5px] border border-white/40 shadow-sm flex items-center justify-center gap-1 transition-all cursor-pointer disabled:opacity-50"
                   >
                     <span className="font-semibold">{isSubmitting ? 'Processing...' : 'Pay with Points'}</span>
                     {!isSubmitting && (
@@ -1593,13 +1602,13 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
         ];
 
         return (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-xs animate-in fade-in duration-200">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm animate-in fade-in duration-200">
             {/* 🌟 রেফারেন্স স্ক্রিনশটের মতো ছিমছাম ছোট সাইজ (max-w-[315px] ও rounded-[21px]) */}
             <div className="relative w-full max-w-[315px] rounded-[21px] bg-[#f8fafc] shadow-2xl overflow-hidden border border-white/50">
               
               {/* হেডার: স্লিম হাইট এবং Daily Limit এর মতো সেম font-sans ফন্ট */}
               <div className="px-4 py-3 bg-gradient-to-r from-[#00b4f8] via-[#00c8c8] to-[#00e5a3] flex items-center justify-between">
-                <h3 className="font-sans font-bold text-white text-[18px] tracking-tight drop-shadow-xs">
+                <h3 className="font-sans font-bold text-white text-[18px] tracking-tight drop-shadow-sm">
                   Level Details
                 </h3>
                 <button 
@@ -1643,7 +1652,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                         <img 
                           src={row.badge} 
                           alt={`Lv.${row.lvl}`} 
-                          className="w-[28px] h-[28px] object-contain drop-shadow-xs shrink-0" 
+                          className="w-[28px] h-[28px] object-contain drop-shadow-sm shrink-0" 
                         />
                         <span className="font-sans font-extrabold text-slate-900 text-[13.5px]">
                           Lv.{row.lvl}
@@ -1746,7 +1755,7 @@ const getLevelBadge = (lvl) => LEVEL_BADGES[lvl] || LEVEL_BADGES[4] || LEVEL_BAD
                       key={idx}
                       className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                         isOpen 
-                          ? 'bg-sky-50/60 border-sky-200 shadow-xs' 
+                          ? 'bg-sky-50/60 border-sky-200 shadow-sm' 
                           : 'bg-slate-50/90 hover:bg-slate-100/80 border-slate-200/70'
                       }`}
                     >
@@ -1882,7 +1891,7 @@ const SettingsModal = ({ isOpen, onClose, username }) => {
                   <div className="space-y-3.5 pb-1">
                     {/* Profile Header Box with 1-Click Copy ID */}
                     <div className="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100">
-                      <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow-xs bg-gradient-to-tr from-sky-400 to-blue-500 shrink-0 flex items-center justify-center text-white font-bold text-base">
+                      <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow-sm bg-gradient-to-tr from-sky-400 to-blue-500 shrink-0 flex items-center justify-center text-white font-bold text-base">
                         {avatarUrl ? (
                           <img src={avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
                         ) : (
@@ -1909,7 +1918,7 @@ const SettingsModal = ({ isOpen, onClose, username }) => {
                     </div>
 
                     {/* Action Items List (Cards like Screenshot) */}
-                    <div className="rounded-2xl border border-slate-200/80 bg-white divide-y divide-slate-100 overflow-hidden shadow-xs">
+                    <div className="rounded-2xl border border-slate-200/80 bg-white divide-y divide-slate-100 overflow-hidden shadow-sm">
                       
                       {/* Row 1: Channel */}
                       <div
@@ -1941,7 +1950,7 @@ const SettingsModal = ({ isOpen, onClose, username }) => {
                         className="p-3.5 flex items-center justify-between hover:bg-slate-50 active:bg-slate-100 transition cursor-pointer select-none"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-6 h-6 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-2xs">
+                          <div className="w-6 h-6 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
                             <Icons.HelpCircle className="w-4 h-4 stroke-[2.2]" />
                           </div>
                           <span className="font-bold text-[13.5px] text-slate-800">Support</span>
@@ -1955,7 +1964,7 @@ const SettingsModal = ({ isOpen, onClose, username }) => {
                         className="p-3.5 flex items-center justify-between hover:bg-slate-50 active:bg-slate-100 transition cursor-pointer select-none"
                       >
                         <div className="flex items-center gap-3">
-                          <div className="w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-2xs">
+                          <div className="w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
                             <Icons.ShieldCheck className="w-4 h-4 stroke-[2.2]" />
                           </div>
                           <span className="font-bold text-[13.5px] text-slate-800">Privacy policy</span>
@@ -1978,7 +1987,7 @@ const SettingsModal = ({ isOpen, onClose, username }) => {
         return (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm animate-in fade-in">
             <div className="relative w-full max-w-sm rounded-[24px] bg-white border border-sky-200 shadow-2xl p-5 text-center">
-              <div className="w-12 h-12 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mx-auto mb-3 shadow-2xs">
+              <div className="w-12 h-12 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mx-auto mb-3 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
                 <Icons.PlayCircle className="w-6 h-6 stroke-sky-600" />
               </div>
               <h3 className="font-display font-black text-slate-900 text-base mb-1">
@@ -2207,7 +2216,7 @@ const SettingsModal = ({ isOpen, onClose, username }) => {
                   <div className="mt-2.5 flex items-center gap-2">
                     <button 
                       onClick={handleShare} 
-                      className="flex-1 py-2 bg-white hover:bg-sky-50 active:scale-95 text-sky-900 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all cursor-pointer"
+                      className="flex-1 py-2 bg-white hover:bg-sky-50 active:scale-95 text-sky-900 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer"
                     >
                       <Icons.Share2 className="w-3 h-3 text-sky-600" />
                       <span>Invite via Telegram</span>
@@ -2268,7 +2277,7 @@ const SettingsModal = ({ isOpen, onClose, username }) => {
                     {/* Top Row: Avatar + Name + Points Capsule + Chat Icon */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-10 h-10 rounded-full overflow-hidden border border-sky-200 bg-gradient-to-tr from-sky-400 to-blue-500 shrink-0 flex items-center justify-center text-white font-bold text-sm shadow-2xs">
+                        <div className="w-10 h-10 rounded-full overflow-hidden border border-sky-200 bg-gradient-to-tr from-sky-400 to-blue-500 shrink-0 flex items-center justify-center text-white font-bold text-sm shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
                           {m.avatarUrl ? (
                             <img src={m.avatarUrl} alt={m.name} className="w-full h-full object-cover" />
                           ) : (
@@ -2287,7 +2296,7 @@ const SettingsModal = ({ isOpen, onClose, username }) => {
                         {/* 🌟 পয়েন্টের ক্যাপসুল (এটিতে চাপ দিলেই লেভেল-২ ফোল্ডার খুলবে!) */}
                         <div 
                           onClick={() => toggleLv2(m.userId)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 hover:bg-sky-100/80 active:scale-95 border border-sky-200/90 cursor-pointer shadow-2xs transition-all select-none"
+                          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 hover:bg-sky-100/80 active:scale-95 border border-sky-200/90 cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-all select-none"
                           title="Click to view Lv2 members"
                         >
                           <Coin3DIcon size={15} idPrefix={`mem-pts-${m.userId}`} />
@@ -2352,13 +2361,13 @@ const SettingsModal = ({ isOpen, onClose, username }) => {
                         <div className="p-2.5 rounded-xl bg-slate-50/90 border border-slate-200/70 flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             <span className="text-[11px] font-bold text-slate-700">Lv2 members</span>
-                            <div className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-200 shadow-2xs">
+                            <div className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-200 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
                               <Icons.Users className="w-3 h-3 text-slate-400" />
                               <span className="font-mono">{m.lv2Count || 0}</span>
                             </div>
                           </div>
 
-                          <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-sky-100 shadow-2xs">
+                          <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-sky-100 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
                             <Coin3DIcon size={13} idPrefix={`lv2-coin-${m.userId}`} />
                             <span className="text-[11px] font-extrabold text-sky-700 font-mono tabular-nums">
                               {(m.lv2Points || 0).toLocaleString()}
@@ -2374,7 +2383,7 @@ const SettingsModal = ({ isOpen, onClose, username }) => {
                 );
               })
             ) : (
-              <div className="p-6 rounded-[22px] bg-white border border-sky-100 text-center shadow-xs">
+              <div className="p-6 rounded-[22px] bg-white border border-sky-100 text-center shadow-sm">
                 <div className="w-12 h-12 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center mx-auto mb-2">
                   <Icons.Users className="w-6 h-6" />
                 </div>
@@ -2494,7 +2503,7 @@ const WalletView = ({ starBalance, walletAddress, streakDays, adsWatchedToday, s
               ) : (
                 <button
                   onClick={handleConnectClick}
-                  className="w-full py-2.5 bg-gradient-to-r from-[#0088CC] to-[#0077B5] text-white font-bold text-xs rounded-xl shadow-xs cursor-pointer flex items-center justify-center gap-1.5 active:scale-98 transition"
+                  className="w-full py-2.5 bg-gradient-to-r from-[#0088CC] to-[#0077B5] text-white font-bold text-xs rounded-xl shadow-sm cursor-pointer flex items-center justify-center gap-1.5 active:scale-[0.98] transition"
                 >
                   <Icons.Wallet className="w-3.5 h-3.5" />
                   <span>Connect TON Wallet</span>
@@ -2562,7 +2571,7 @@ const WalletView = ({ starBalance, walletAddress, streakDays, adsWatchedToday, s
 
                 <button
                   onClick={handleWithdrawClick}
-                  className="w-full py-2.5 rounded-xl font-bold text-xs bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                  className="w-full py-2.5 rounded-xl font-bold text-xs bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
                 >
                   <span>Verify & Withdraw {calculatedTokens} $GRAM</span>
                   <Icons.ArrowRight className="w-3.5 h-3.5" />
@@ -2603,7 +2612,7 @@ const WalletView = ({ starBalance, walletAddress, streakDays, adsWatchedToday, s
 
                 <button
                   onClick={() => { this.setState({ hasError: false }); window.location.reload(); }}
-                  className="px-5 py-2 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-xs rounded-full shadow-xs active:scale-95 cursor-pointer"
+                  className="px-5 py-2 bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-xs rounded-full shadow-sm active:scale-95 cursor-pointer"
                 >
                   Refresh Dashboard
                 </button>
